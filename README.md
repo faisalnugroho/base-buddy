@@ -81,7 +81,7 @@ Open http://localhost:3000
 - NFTs, multi-wallet support, Telegram alerts, wallet connect/signing, payments,
   and a Chrome extension are intentionally **out of scope** for this version.
 - Chat is rate-limited to 30 messages per address per 24h (in-memory).
-- Idle detection ("Idle 90+ hari") is best-effort via Alchemy asset transfers;
+- Idle detection ("Idle 90+ days") is best-effort via Alchemy asset transfers;
   if history is unavailable the flag is simply omitted.
 
 Created by [@zkfync](https://x.com/Zkfync)

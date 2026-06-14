@@ -117,18 +117,18 @@ export async function POST(request) {
   try {
     body = await request.json()
   } catch (e) {
-    return NextResponse.json({ error: "Input tidak valid." }, { status: 400 })
+    return NextResponse.json({ error: "Invalid input." }, { status: 400 })
   }
 
   const rawAddress = (body && body.address ? String(body.address) : "").trim()
   if (!isEthAddress(rawAddress)) {
-    return NextResponse.json({ error: "Address tidak valid." }, { status: 400 })
+    return NextResponse.json({ error: "Invalid address." }, { status: 400 })
   }
   const address = getAddress(rawAddress)
 
   if (!process.env.ALCHEMY_API_KEY) {
     return NextResponse.json(
-      { error: "Gagal mengambil data wallet, coba lagi." },
+      { error: "Couldn't load wallet data. Please try again." },
       { status: 503 }
     )
   }
@@ -242,7 +242,7 @@ export async function POST(request) {
     })
   } catch (err) {
     return NextResponse.json(
-      { error: "Gagal mengambil data wallet, coba lagi." },
+      { error: "Couldn't load wallet data. Please try again." },
       { status: 503 }
     )
   }

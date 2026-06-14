@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import Mascot from "@/components/Mascot"
 import Footer from "@/components/Footer"
 import BottomNav from "@/components/BottomNav"
+import AccountMenu from "@/components/AccountMenu"
 import RichText from "@/components/RichText"
 import {
   getStoredAddress,
@@ -13,7 +14,7 @@ import {
 } from "@/lib/storage"
 import { displayHandle, formatUsd } from "@/lib/format"
 
-// Build the automatic opening summary (Indonesian) with chip markup.
+// Build the automatic opening summary (English) with chip markup.
 function buildSummary(wallet) {
   const handle = displayHandle({
     basename: wallet.basename,
@@ -24,16 +25,16 @@ function buildSummary(wallet) {
   const total = formatUsd(wallet.totalValueUsd)
 
   if (n === 0) {
-    return `Halo! Aku udah cek wallet ${handle} 👋 Sepertinya wallet ini belum punya token aktif di Base. Kalau kamu baru mulai, cek tab Ecosystem buat tahu cara beli crypto pertama kamu. Mau aku bantu jelasin?`
+    return `Hi! I just checked the wallet ${handle} 👋 It looks like this wallet doesn't have any active tokens on Base yet. If you're just getting started, check the Ecosystem tab to learn how to buy your first crypto. Want me to help explain?`
   }
 
   const top = [...tokens].sort(
     (a, b) => (b.valueUsd || 0) - (a.valueUsd || 0)
   )[0]
   const note = top
-    ? `Komposisi terbesar kamu ada di [[chip]${top.symbol}[/chip]]`
+    ? `Your biggest holding is in [[chip]${top.symbol}[/chip]]`
     : ""
-  return `Halo! Aku udah cek wallet ${handle} 👋 Kamu punya [[chip]${n} token[/chip]] aktif, total sekitar [[chip]${total}[/chip]]. ${note}. Mau aku jelasin satu-satu?`
+  return `Hi! I just checked the wallet ${handle} 👋 You have [[chip]${n} tokens[/chip]] active, worth about [[chip]${total}[/chip]] in total. ${note}. Want me to break it down one by one?`
 }
 
 // Trim wallet data to a compact context for the chat API.
@@ -163,24 +164,20 @@ export default function HomePage() {
       const reply =
         data.reply ||
         data.error ||
-        "Base Buddy sedang tidak bisa membalas, coba lagi sebentar."
+        "Base Buddy can't reply right now. Please try again in a moment."
       setMessages((prev) => [...prev, { role: "buddy", text: reply }])
     } catch (err) {
       setMessages((prev) => [
         ...prev,
         {
           role: "buddy",
-          text: "Base Buddy sedang tidak bisa membalas, coba lagi sebentar.",
+          text: "Base Buddy can't reply right now. Please try again in a moment.",
         },
       ])
     } finally {
       setSending(false)
     }
   }
-
-  const handle = account
-    ? displayHandle({ basename: account.basename, address: account.address })
-    : ""
 
   return (
     <div className="shell shell--with-nav">
@@ -189,7 +186,7 @@ export default function HomePage() {
           <Mascot size={26} />
           <span className="topbar__title">Base Buddy</span>
         </div>
-        {handle ? <span className="addr-chip">{handle}</span> : null}
+        <AccountMenu />
       </header>
 
       <div className="chat">
@@ -197,7 +194,7 @@ export default function HomePage() {
           {walletState === "loading" ? (
             <div className="state-wrap">
               <div className="spinner" />
-              <span>Lagi ngecek wallet kamu…</span>
+              <span>Checking your wallet…</span>
             </div>
           ) : null}
 
@@ -205,13 +202,13 @@ export default function HomePage() {
             <div className="error-state">
               <Mascot size={48} />
               <p className="error-state__msg">
-                Aduh, aku gagal ngambil data wallet kamu. Coba lagi ya.
+                Oops, I couldn't load your wallet data. Please try again.
               </p>
               <button
                 className="btn-retry"
                 onClick={() => account && loadWallet(account)}
               >
-                Coba lagi
+                Try again
               </button>
             </div>
           ) : null}
@@ -253,17 +250,17 @@ export default function HomePage() {
           <input
             className="chat__input"
             type="text"
-            placeholder="Tanya apa aja soal wallet & Base…"
+            placeholder="Ask anything about your wallet & Base…"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={walletState !== "ready"}
-            aria-label="Tulis pesan"
+            aria-label="Type a message"
           />
           <button
             className="send-btn"
             type="submit"
             disabled={sending || walletState !== "ready" || !input.trim()}
-            aria-label="Kirim"
+            aria-label="Send"
           >
             <SendIcon />
           </button>

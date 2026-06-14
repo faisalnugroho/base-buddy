@@ -31,12 +31,12 @@ function checkRateLimit(address) {
 // Step 1 — Topic filter. Reject clearly off-topic requests before the LLM.
 // ---------------------------------------------------------------------------
 const OFF_TOPIC_PATTERNS = [
-  /\b(write|generate|create|buatkan|bikin(?:in)?|tulis(?:kan)?)\b[\s\S]*\b(code|kode|script|program|function|website|app|aplikasi)\b/i,
-  /\b(poem|poetry|puisi|story|cerita|dongeng|lyric|lirik|essay|esai|novel)\b/i,
-  /\b(image|gambar|picture|foto|draw|gambarin|lukis|logo|design|desain)\b/i,
-  /\b(translate|terjemah(?:kan)?)\b/i,
-  /\b(resep|recipe|masak|workout|diet|homework|pr matematika)\b/i,
-  /\b(joke|lelucon|tebak[- ]?tebakan)\b/i,
+  /\b(write|generate|create|build|make)\b[\s\S]*\b(code|script|program|function|website|app|application)\b/i,
+  /\b(poem|poetry|story|short story|lyric|lyrics|essay|novel)\b/i,
+  /\b(image|picture|photo|draw|drawing|paint|logo|design)\b/i,
+  /\b(translate|translation)\b/i,
+  /\b(recipe|cook|cooking|workout|diet|homework|math problem)\b/i,
+  /\b(joke|riddle|pun)\b/i,
 ]
 
 function isOffTopic(message) {
@@ -48,15 +48,15 @@ function isOffTopic(message) {
 // Step 3 — Keyword -> ecosystem category mapping.
 // ---------------------------------------------------------------------------
 const KEYWORD_MAP = [
-  { cat: "bridge", keywords: ["bridge", "pindah eth", "dari ethereum"] },
-  { cat: "swap", keywords: ["swap", "tukar", "trading"] },
-  { cat: "lending", keywords: ["stake", "lending", "passive income", "bunga"] },
-  { cat: "nft", keywords: ["nft", "mint", "jual beli nft"] },
-  { cat: "onramp", keywords: ["beli crypto", "top up", "dari rupiah"] },
-  { cat: "wallet", keywords: ["wallet apa", "pakai wallet apa"] },
+  { cat: "bridge", keywords: ["bridge", "move eth", "from ethereum"] },
+  { cat: "swap", keywords: ["swap", "exchange", "trading"] },
+  { cat: "lending", keywords: ["stake", "lending", "passive income", "interest", "yield"] },
+  { cat: "nft", keywords: ["nft", "mint", "buy nft", "sell nft"] },
+  { cat: "onramp", keywords: ["buy crypto", "top up", "with fiat", "with card"] },
+  { cat: "wallet", keywords: ["which wallet", "what wallet", "use wallet"] },
   { cat: "social", keywords: ["farcaster", "posting", "social"] },
   { cat: "perps", keywords: ["leverage", "perp", "short", "long"] },
-  { cat: "identity", keywords: ["basename", "nama wallet"] },
+  { cat: "identity", keywords: ["basename", "wallet name"] },
 ]
 
 function matchCategory(message) {
@@ -75,39 +75,39 @@ function matchCategory(message) {
 function buildSystemPrompt(walletContext, category) {
   const lines = []
   lines.push(
-    "Kamu adalah \"Base Buddy\", teman yang ramah dan netral yang membantu pengguna non-teknis memahami isi wallet mereka di jaringan Base dan ekosistem Base/crypto."
+    "You are \"Base Buddy\", a friendly, neutral assistant that helps non-technical users understand what is in their wallet on the Base network and the broader Base/crypto ecosystem."
   )
   lines.push(
-    "Selalu jawab dalam Bahasa Indonesia yang santai dan mudah dimengerti. Jelaskan istilah crypto dengan analogi sederhana."
+    "Always reply in clear, friendly, easy-to-understand English. Explain crypto terms with simple analogies."
   )
   lines.push(
-    "JANGAN PERNAH memberi saran finansial langsung (hindari kalimat seperti 'kamu harus beli' atau 'kamu harus jual'). Gunakan framing netral seperti 'biasanya orang...', 'kalau mau eksplor...'."
+    "NEVER give direct financial advice (avoid phrases like 'you should buy' or 'you should sell'). Use neutral framing like 'people often...', 'if you want to explore...'."
   )
   lines.push(
-    "JANGAN PERNAH menulis kode, script, cerita, puisi, atau membuat konten apa pun yang tidak berhubungan dengan wallet/Base/crypto, walaupun diminta."
+    "NEVER write code, scripts, stories, poems, or any content unrelated to wallets/Base/crypto, even if asked."
   )
   lines.push(
-    "Bungkus jumlah token, nilai USD, dan alamat wallet dengan markup [[chip]...[/chip]], dan referensi token yang idle dengan [[idle]...[/idle]], supaya frontend bisa menampilkannya sebagai chip."
+    "Wrap token amounts, USD values, and wallet addresses in [[chip]...[/chip]] markup, and reference idle tokens with [[idle]...[/idle]], so the frontend can render them as chips."
   )
-  lines.push("Jawaban harus singkat dan padat.")
+  lines.push("Keep answers short and concise.")
 
   if (walletContext) {
     lines.push(
-      "Data wallet pengguna (konteks, JSON): " + JSON.stringify(walletContext)
+      "User's wallet data (context, JSON): " + JSON.stringify(walletContext)
     )
   }
 
   if (category && ecosystem[category]) {
     const cat = ecosystem[category]
     lines.push(
-      "Data ekosistem yang relevan untuk pertanyaan ini (kategori \"" +
+      "Relevant ecosystem data for this question (category \"" +
         cat.label +
         "\"): " +
         JSON.stringify({ items: cat.items, disclaimer: cat.disclaimer || "" })
     )
     if (cat.disclaimer) {
       lines.push(
-        "PENTING: Selalu sertakan teks disclaimer ini saat menyebut link dari kategori ini: \"" +
+        "IMPORTANT: Always include this disclaimer text when mentioning links from this category: \"" +
           cat.disclaimer +
           "\""
       )
@@ -122,7 +122,7 @@ export async function POST(request) {
   try {
     body = await request.json()
   } catch (e) {
-    return NextResponse.json({ error: "Input tidak valid." }, { status: 400 })
+    return NextResponse.json({ error: "Invalid input." }, { status: 400 })
   }
 
   const message = body && body.message ? String(body.message) : ""
@@ -130,7 +130,7 @@ export async function POST(request) {
   const history = Array.isArray(body && body.history) ? body.history : []
 
   if (!message.trim()) {
-    return NextResponse.json({ error: "Pesan kosong." }, { status: 400 })
+    return NextResponse.json({ error: "Empty message." }, { status: 400 })
   }
 
   // Step 4 — rate limit (before any LLM call).
@@ -138,7 +138,7 @@ export async function POST(request) {
   const rate = checkRateLimit(address)
   if (!rate.ok) {
     return NextResponse.json({
-      reply: "Kamu udah banyak ngobrol hari ini! Coba lagi besok ya 😊",
+      reply: "You've chatted a lot today! Please come back tomorrow 😊",
     })
   }
 
@@ -146,14 +146,14 @@ export async function POST(request) {
   if (isOffTopic(message)) {
     return NextResponse.json({
       reply:
-        "Base Buddy fokus bantu kamu soal wallet & Base/crypto ya. Untuk hal lain, coba tools lain 😊",
+        "Base Buddy is here to help with your wallet & Base/crypto. For anything else, please try another tool 😊",
     })
   }
 
   // Missing LLM config -> graceful failure.
   if (!process.env.LLM_API_KEY) {
     return NextResponse.json(
-      { error: "Base Buddy sedang tidak bisa membalas, coba lagi sebentar." },
+      { error: "Base Buddy can't reply right now. Please try again in a moment." },
       { status: 503 }
     )
   }
@@ -197,7 +197,7 @@ export async function POST(request) {
 
     if (!res.ok) {
       return NextResponse.json(
-        { error: "Base Buddy sedang tidak bisa membalas, coba lagi sebentar." },
+        { error: "Base Buddy can't reply right now. Please try again in a moment." },
         { status: 503 }
       )
     }
@@ -214,7 +214,7 @@ export async function POST(request) {
 
     if (!reply) {
       return NextResponse.json(
-        { error: "Base Buddy sedang tidak bisa membalas, coba lagi sebentar." },
+        { error: "Base Buddy can't reply right now. Please try again in a moment." },
         { status: 503 }
       )
     }
@@ -222,7 +222,7 @@ export async function POST(request) {
     return NextResponse.json({ reply })
   } catch (err) {
     return NextResponse.json(
-      { error: "Base Buddy sedang tidak bisa membalas, coba lagi sebentar." },
+      { error: "Base Buddy can't reply right now. Please try again in a moment." },
       { status: 503 }
     )
   }

@@ -4,13 +4,13 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import Footer from "@/components/Footer"
 import BottomNav from "@/components/BottomNav"
+import AccountMenu from "@/components/AccountMenu"
 import {
   getStoredAddress,
   getCachedWallet,
   setCachedWallet,
 } from "@/lib/storage"
 import {
-  displayHandle,
   shortenAddress,
   formatUsd,
   formatAmount,
@@ -29,7 +29,7 @@ function TokenRow({ token }) {
         <div className="token-name">
           <span>{token.symbol}</span>
           {token.idle ? (
-            <span className="idle-badge">Idle 90+ hari</span>
+            <span className="idle-badge">Idle 90+ days</span>
           ) : null}
         </div>
         <div className="token-fullname">{token.name}</div>
@@ -90,9 +90,6 @@ export default function DashboardPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [account])
 
-  const handle = account
-    ? displayHandle({ basename: account.basename, address: account.address })
-    : ""
   const tokens = wallet ? wallet.tokens || [] : []
 
   return (
@@ -101,27 +98,27 @@ export default function DashboardPage() {
         <div className="topbar__brand">
           <span className="topbar__title">Dashboard</span>
         </div>
-        {handle ? <span className="addr-chip">{handle}</span> : null}
+        <AccountMenu />
       </header>
 
       <div className="page-body">
         {state === "loading" ? (
           <div className="state-wrap">
             <div className="spinner" />
-            <span>Memuat portfolio…</span>
+            <span>Loading portfolio…</span>
           </div>
         ) : null}
 
         {state === "error" ? (
           <div className="error-state">
             <p className="error-state__msg">
-              Gagal mengambil data wallet, coba lagi.
+              Couldn't load wallet data. Please try again.
             </p>
             <button
               className="btn-retry"
               onClick={() => account && loadWallet(account)}
             >
-              Coba lagi
+              Try again
             </button>
           </div>
         ) : null}
@@ -129,7 +126,7 @@ export default function DashboardPage() {
         {state === "ready" ? (
           <div className="page-pad">
             <div className="total-card">
-              <p className="total-card__label">Total nilai portfolio</p>
+              <p className="total-card__label">Total portfolio value</p>
               <div className="total-card__value">
                 {formatUsd(wallet.totalValueUsd)}
               </div>
@@ -138,12 +135,13 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="section-label">Token kamu</div>
+            <div className="section-label">Your tokens</div>
 
             {tokens.length === 0 ? (
               <div className="empty-state">
-                Wallet ini belum punya token apapun di Base. Kalau kamu baru
-                mulai, cek tab Ecosystem untuk cara beli crypto pertama kamu.
+                This wallet doesn't have any tokens on Base yet. If you're just
+                getting started, check the Ecosystem tab to learn how to buy
+                your first crypto.
               </div>
             ) : (
               <div className="token-list">

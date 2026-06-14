@@ -13,7 +13,7 @@ export async function POST(request) {
     body = await request.json()
   } catch (e) {
     return NextResponse.json(
-      { error: "Input tidak valid." },
+      { error: "Invalid input." },
       { status: 400 }
     )
   }
@@ -21,7 +21,7 @@ export async function POST(request) {
   const input = (body && body.input ? String(body.input) : "").trim()
   if (!input) {
     return NextResponse.json(
-      { error: "Input tidak valid." },
+      { error: "Invalid input." },
       { status: 400 }
     )
   }
@@ -33,7 +33,7 @@ export async function POST(request) {
 
   if (!isBasename(input)) {
     return NextResponse.json(
-      { error: "Format Basename tidak valid." },
+      { error: "Invalid Basename format." },
       { status: 400 }
     )
   }
@@ -46,7 +46,7 @@ export async function POST(request) {
     )
     if (!address) {
       return NextResponse.json(
-        { error: "Basename tidak ditemukan" },
+        { error: "Basename not found" },
         { status: 404 }
       )
     }
@@ -54,7 +54,7 @@ export async function POST(request) {
   } catch (err) {
     // RPC failure or timeout.
     return NextResponse.json(
-      { error: "Gagal menghubungi jaringan Base, coba lagi." },
+      { error: "Couldn't reach the Base network. Please try again." },
       { status: 503 }
     )
   }

@@ -25,7 +25,7 @@ const jetBrainsMono = JetBrains_Mono({
 export const metadata = {
   title: "Base Buddy",
   description:
-    "Teman yang bantu kamu ngerti isi wallet di Base — tanpa istilah ribet, tanpa connect wallet.",
+    "A friendly buddy that helps you understand what's in your wallet on Base — no jargon, no wallet connect.",
 }
 
 export const viewport = {
@@ -38,7 +38,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="id"
+      lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
     >
       <body>{children}</body>

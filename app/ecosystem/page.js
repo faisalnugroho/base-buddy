@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import BottomNav from "@/components/BottomNav"
 import Footer from "@/components/Footer"
+import AccountMenu from "@/components/AccountMenu"
 import { getStoredAddress } from "@/lib/storage"
 import ecosystem from "@/data/ecosystem.json"
 
@@ -72,6 +73,7 @@ export default function EcosystemPage() {
         <div className="topbar__brand">
           <span className="topbar__title">Base Ecosystem</span>
         </div>
+        <AccountMenu />
       </header>
 
       <div className="page-body">

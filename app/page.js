@@ -7,7 +7,7 @@ import Footer from "@/components/Footer"
 import { isEthAddress, isBasename } from "@/lib/format"
 import { getStoredAddress, setStoredAddress } from "@/lib/storage"
 
-const INVALID_MSG = "Format address atau Basename tidak valid. Coba lagi."
+const INVALID_MSG = "Invalid address or Basename format. Please try again."
 
 export default function LandingPage() {
   const router = useRouter()
@@ -54,7 +54,7 @@ export default function LandingPage() {
         const data = await res.json()
         if (!res.ok || !data.address) {
           setError(
-            data.error || "Basename tidak ditemukan. Coba lagi."
+            data.error || "Basename not found. Please try again."
           )
           setLoading(false)
           return
@@ -65,7 +65,7 @@ export default function LandingPage() {
         })
         router.push("/home")
       } catch (err) {
-        setError("Gagal menghubungi jaringan Base, coba lagi.")
+        setError("Couldn't reach the Base network. Please try again.")
         setLoading(false)
       }
       return
@@ -91,8 +91,8 @@ export default function LandingPage() {
           Base <span className="accent">Buddy</span>
         </h1>
         <p className="landing__tagline">
-          Teman yang bantu kamu ngerti isi wallet di Base — tanpa istilah
-          ribet, tanpa connect wallet.
+          A friendly buddy that helps you understand what's in your wallet on
+          Base — no jargon, no wallet connect.
         </p>
         <form className="landing__form" onSubmit={handleSubmit} noValidate>
           <input
@@ -102,20 +102,19 @@ export default function LandingPage() {
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder="Masukkan address atau Basename, mis. isal.base.eth"
+            placeholder="Enter an address or Basename, e.g. isal.base.eth"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            aria-label="Address atau Basename"
+            aria-label="Address or Basename"
             aria-invalid={error ? "true" : "false"}
           />
           {error ? <p className="input-error">{error}</p> : null}
           <button className="btn-primary" type="submit" disabled={loading}>
-            {loading ? "Mencari…" : "Lihat wallet-ku"}
+            {loading ? "Searching…" : "View my wallet"}
           </button>
         </form>
         <p className="landing__footnote">
-          Read-only. Kami tidak pernah meminta private key atau seed phrase
-          kamu.
+          Read-only. We never ask for your private key or seed phrase.
         </p>
       </div>
       <Footer />
