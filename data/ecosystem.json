@@ -1,0 +1,74 @@
+{
+  "bridge": {
+    "label": "Bridge (pindah aset antar chain)",
+    "disclaimer": "bridge.base.org sudah tidak digunakan (deprecated). Gunakan Superchain Bridges di bawah, yang dioperasikan pihak ketiga, bukan oleh Coinbase.",
+    "items": [
+      {"name": "Superbridge", "url": "https://superbridge.app", "desc": "Bridge ETH & aset lain dari Ethereum ke Base"},
+      {"name": "Brid.gg", "url": "https://brid.gg", "desc": "Alternatif bridge Ethereum <-> Base"}
+    ]
+  },
+  "swap": {
+    "label": "Swap / Tukar Token",
+    "disclaimer": "",
+    "items": [
+      {"name": "Uniswap", "url": "https://app.uniswap.org", "desc": "DEX terbesar, swap token apapun di Base"},
+      {"name": "Aerodrome", "url": "https://aerodrome.finance", "desc": "DEX utama native Base, juga untuk liquidity provider"}
+    ]
+  },
+  "lending": {
+    "label": "Lending / Staking (passive income)",
+    "disclaimer": "",
+    "items": [
+      {"name": "Aave", "url": "https://app.aave.com", "desc": "Pinjam & supply aset untuk dapat bunga"},
+      {"name": "Moonwell", "url": "https://moonwell.fi", "desc": "Lending market native Base"},
+      {"name": "Morpho", "url": "https://app.morpho.org", "desc": "Lending dengan rate optimized"}
+    ]
+  },
+  "nft": {
+    "label": "NFT Marketplace",
+    "disclaimer": "",
+    "items": [
+      {"name": "OpenSea", "url": "https://opensea.io", "desc": "Marketplace NFT terbesar, support Base"},
+      {"name": "Zora", "url": "https://zora.co", "desc": "Platform mint & koleksi NFT, sangat terintegrasi dengan Base"}
+    ]
+  },
+  "onramp": {
+    "label": "Onramp (beli crypto pakai Rupiah/fiat)",
+    "disclaimer": "",
+    "items": [
+      {"name": "Coinbase", "url": "https://www.coinbase.com", "desc": "Beli ETH/USDC pakai fiat, langsung kirim ke Base"},
+      {"name": "Base App", "url": "https://www.base.app", "desc": "App resmi Base: wallet, social, trading, payment dalam satu tempat"}
+    ]
+  },
+  "wallet": {
+    "label": "Wallet",
+    "disclaimer": "",
+    "items": [
+      {"name": "Coinbase Wallet", "url": "https://www.coinbase.com/wallet", "desc": "Wallet resmi yang terintegrasi penuh dengan Base"},
+      {"name": "MetaMask", "url": "https://metamask.io", "desc": "Wallet populer, tambahkan network Base secara manual"}
+    ]
+  },
+  "social": {
+    "label": "Social / Farcaster",
+    "disclaimer": "",
+    "items": [
+      {"name": "Farcaster", "url": "https://www.farcaster.xyz", "desc": "Protokol social onchain, basis Mini App di ekosistem Base"},
+      {"name": "Zora", "url": "https://zora.co", "desc": "Posting & content coin, terintegrasi Base App"}
+    ]
+  },
+  "perps": {
+    "label": "Trading Perpetual / Leverage",
+    "disclaimer": "Trading dengan leverage berisiko tinggi, termasuk risiko kehilangan modal lebih dari deposit awal.",
+    "items": [
+      {"name": "Avantis", "url": "https://www.avantisfi.com", "desc": "Perpetual DEX dengan leverage, native Base"},
+      {"name": "SynFutures", "url": "https://www.synfutures.com", "desc": "Perpetual DEX multi-chain termasuk Base"}
+    ]
+  },
+  "identity": {
+    "label": "Identitas Onchain",
+    "disclaimer": "",
+    "items": [
+      {"name": "Basenames", "url": "https://www.base.org/names", "desc": "Daftarkan nama unik .base.eth untuk wallet kamu"}
+    ]
+  }
+}
