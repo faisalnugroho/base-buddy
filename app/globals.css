@@ -849,3 +849,51 @@ textarea:focus-visible,
 .credit-footer a:hover {
   color: var(--base-blue);
 }
+
+/* ---------------- Activity page ---------------- */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.insight-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.insight-value { font-size: 22px; font-weight: 700; }
+.insight-label { font-size: 12px; color: #6b7280; margin-top: 2px; }
+.insight-sub { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+.section-title { font-size: 15px; font-weight: 600; margin: 18px 0 8px; }
+.counterparties .cp-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 13px;
+}
+.cp-count { color: #6b7280; font-size: 12px; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.tx-feed { padding-bottom: 90px; }
+.tx-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 11px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+  text-decoration: none; color: inherit;
+}
+.tx-dir {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+}
+.tx-in { background: #e6f7ef; color: #0a7d55; }
+.tx-out { background: #fdecec; color: #c0392b; }
+.tx-main { flex: 1; min-width: 0; }
+.tx-line { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-time { font-size: 11px; color: #9ca3af; margin-top: 2px; }
+.fc-card {
+  display: flex; gap: 12px; align-items: center;
+  background: var(--surface, #fff); border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px; padding: 12px 14px; margin: 16px 0 4px;
+}
+.fc-pfp { border-radius: 50%; object-fit: cover; }
+.fc-name { font-size: 14px; font-weight: 600; }
+.fc-username { font-weight: 400; color: #6b7280; font-size: 12px; }
+.fc-meta { font-size: 12px; color: #6b7280; }
+.fc-bio { font-size: 12px; color: #374151; margin-top: 4px; }
