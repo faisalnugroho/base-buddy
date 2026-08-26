@@ -1,11 +1,15 @@
 :root {
-  --paper: #F5F7FF;
+  /* Cobalt canvas system — grounded in Base's own brand blue */
+  --canvas: #0052FF;        /* full-bleed cobalt, the chain itself */
+  --canvas-deep: #0043CC;   /* pressed / hover on the canvas */
+  --grid-line: rgba(255, 255, 255, 0.07); /* block-grid etched into the canvas */
+  --paper: #F6F8FF;         /* interior surface, cool near-white */
   --surface: #FFFFFF;
-  --ink: #10142B;
-  --ink-soft: #5C6280;
+  --ink: #0B1030;
+  --ink-soft: #5A6080;
   --base-blue: #0052FF;
   --blue-tint: #E9EFFF;
-  --amber: #FFB648;
+  --amber: #FFB648;         /* the buddy — only warm color in the system */
   --mint: #00C896;
   --coral: #FF5C5C;
   --line: #E3E7F7;
@@ -14,7 +18,7 @@
   --idle-bg: #FFF3DD;
   --idle-text: #B5790A;
 
-  --font-display: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-jbmono), "JetBrains Mono", ui-monospace, monospace;
 
@@ -217,7 +221,10 @@ textarea:focus-visible,
 }
 
 /* =====================================================================
-   Landing page
+   Landing — the cobalt canvas (signature)
+   The chain itself is the backdrop: full-bleed Base Blue with a faint
+   block-grid etched into it. The amber buddy is the only warm element.
+   Interior pages stay light; this canvas is landing-only.
    ===================================================================== */
 .landing {
   min-height: 100vh;
@@ -227,6 +234,12 @@ textarea:focus-visible,
   align-items: center;
   justify-content: center;
   padding: 32px 20px 16px;
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: #fff;
 }
 
 .landing__inner {
@@ -240,17 +253,18 @@ textarea:focus-visible,
 }
 
 .landing__title {
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.05;
 }
 
 .landing__title .accent {
-  color: var(--base-blue);
+  color: var(--amber);
 }
 
 .landing__tagline {
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.82);
   font-size: 15px;
   margin: 0;
 }
@@ -265,15 +279,30 @@ textarea:focus-visible,
 
 .landing__footnote {
   font-size: 12px;
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.6);
   margin: 2px 0 0;
 }
 
 .input-error {
-  color: var(--coral);
+  color: #FFD2D2;
   font-size: 13px;
   text-align: left;
   margin: -4px 2px 0;
+}
+
+/* On the cobalt canvas the primary action inverts: white pill, cobalt text */
+.landing .text-input {
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(0, 20, 80, 0.25);
+}
+
+.landing .btn-primary {
+  background: #fff;
+  color: var(--base-blue);
+}
+
+.landing .btn-primary:hover {
+  background: #EAF0FF;
 }
 
 /* =====================================================================
@@ -848,6 +877,19 @@ textarea:focus-visible,
 
 .credit-footer a:hover {
   color: var(--base-blue);
+}
+
+/* Landing variant — footer sits on the cobalt canvas */
+.landing .credit-footer {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.landing .credit-footer a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.landing .credit-footer a:hover {
+  color: #fff;
 }
 
 /* ---------------- Activity page ---------------- */
